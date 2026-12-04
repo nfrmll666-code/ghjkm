@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BUG | Счастье тут — Свечи и гипсовый декор ручной работы</title>
+  <meta name="theme-color" content="#FAF7F2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--bg:#FAF7F2;--surface:#FFFFFF;--muted-bg:#F2ECE1;--ink:#1C1917;--muted:#6F675E;--accent:#8B5E34;--crimson:#9E2A2B;--ok:#2D6A4F;--border:rgba(28,25,23,.08);--glass:rgba(250,247,242,.9);--shadow:0 4px 20px -6px rgba(28,25,23,.08)}
+    html.dark{--bg:#0E0D0C;--surface:#181614;--muted-bg:#221F1C;--ink:#F5F0E8;--muted:#A69D91;--accent:#D4A373;--crimson:#C94A4A;--ok:#74C69D;--border:rgba(245,240,232,.09);--glass:rgba(20,18,16,.92);--shadow:0 6px 24px -6px rgba(0,0,0,.45)}
+    *,*::before,*::after{box-sizing:border-box}
+    html{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+    body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:84px}
+    .font-display{font-family:"Cormorant Garamond",Georgia,serif}
+    .tabular{font-variant-numeric:tabular-nums}
+    .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+    .orb{position:absolute;border-radius:999px;filter:blur(64px);will-change:transform,opacity}
+    .orb-a{top:-110px;left:-90px;width:420px;height:420px;background:radial-gradient(circle at 40% 40%,rgba(212,163,115,.22),rgba(212,163,115,.03) 62%,transparent 75%);animation:floatA 16s ease-in-out infinite}
+    .orb-b{bottom:-120px;right:-90px;width:380px;height:380px;background:radial-gradient(circle at 60% 60%,rgba(158,42,43,.14),rgba(139,94,52,.04) 55%,transparent 75%);animation:floatB 20s ease-in-out infinite}
+    @keyframes floatA{0%,100%{transform:translate3d(-5%,-4%,0) scale(1);opacity:.45}50%{transform:translate3d(7%,6%,0) scale(1.1);opacity:.65}}
+    @keyframes floatB{0%,100%{transform:translate3d(5%,4%,0) scale(1.05);opacity:.35}50%{transform:translate3d(-6%,-5%,0) scale(.96);opacity:.52}}
+    @media(prefers-reduced-motion:reduce){.orb-a,.orb-b{animation:none}}
+    .topbar{position:sticky;top:0;z-index:30;height:52px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+    .topbar-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{background:none;border:0;color:var(--ink);font-size:20px;font-weight:600;cursor:pointer;white-space:nowrap;padding:0}
+    .desk-nav{display:none;align-items:center;gap:24px}
+    .desk-nav button{background:none;border:0;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;padding:4px 0;white-space:nowrap}
+    .desk-nav button.active{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:12px;padding:0 16px;height:42px;cursor:pointer;transition:transform .15s ease}
+    html.dark .btn-primary{background:var(--accent);color:#0E0D0C}
+    .btn-primary:active{transform:scale(.97)}
+    .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+    .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);border-radius:12px;background:transparent;color:var(--ink);font-weight:600;font-size:12px;padding:0 14px;height:42px;cursor:pointer}
+    .icon-btn{width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .desk-cart-btn{display:none;height:36px;font-size:12px}
+    .search-bar{display:none;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--glass);backdrop-filter:blur(12px)}
+    .search-bar.open{display:block}
+    .input{width:100%;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:0 14px;font-size:13px;outline:none}
+    .input:focus{border-color:var(--accent)}
+    .hero{margin-top:16px;border-radius:24px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr}
+    .hero-copy{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+    .channel-row{display:flex;align-items:center;gap:12px}
+    .avatar{width:40px;height:40px;border-radius:999px;object-fit:cover;border:1px solid var(--border);background:var(--muted-bg)}
+    .hero h1{margin:12px 0 0;font-size:30px;line-height:1.08;font-weight:600;text-wrap:balance}
+    .hero p{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--muted);max-width:52ch}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .hero-media{background:var(--muted-bg);padding:12px;display:flex;flex-direction:column;gap:10px}
+    .lookbook{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .lookbook-item{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--surface)}
+    .lookbook-item img{width:100%;height:100%;object-fit:cover;display:block}
+    .lookbook-item span{position:absolute;inset:auto 0 0 0;padding:18px 8px 7px;font-size:10px;font-weight:500;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(to top,rgba(0,0,0,.68),transparent)}
+    .filters{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+    .tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;border-radius:16px;background:var(--muted-bg);border:1px solid var(--border);scrollbar-width:none}
+    .tabs::-webkit-scrollbar,.moods::-webkit-scrollbar,.thumbs::-webkit-scrollbar{display:none}
+    .tab-btn{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;height:36px;padding:0 14px;border-radius:12px;white-space:nowrap;cursor:pointer}
+    .tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .moods{display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+    .mood-btn{border:0;background:none;color:var(--muted);font-size:12px;white-space:nowrap;cursor:pointer;padding:4px 0}
+    .mood-btn.active{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+    .grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .18s ease}
+    .card:hover{transform:translateY(-2px)}
+    .card-img-wrap{position:relative;aspect-ratio:3/4;background:var(--muted-bg);cursor:pointer;overflow:hidden}
+    .card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .fav-btn{position:absolute;top:6px;right:6px;width:38px;height:38px;border-radius:999px;border:0;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+    .fav-btn.on{color:#FF5C5C}
+    .card-body{flex:1;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .meta{font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .meta .ok{color:var(--ok)}.meta .closed{color:var(--crimson)}.meta .accent{color:var(--accent)}
+    .card-title{margin:4px 0 0;font-size:17px;line-height:1.2;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+    .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border)}
+    .price{font-size:15px;font-weight:600}
+    .add-btn{width:44px;height:40px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    html.dark .add-btn{background:var(--accent);color:#0E0D0C}
+    .add-btn:disabled{opacity:.4;cursor:not-allowed;font-size:10px;width:auto;padding:0 10px}
+    .dock{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+    .dock-in{height:60px;display:grid;grid-template-columns:repeat(4,1fr)}
+    .dock-btn{position:relative;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;cursor:pointer}
+    .dock-btn.active{color:var(--accent)}
+    .badge{position:absolute;top:6px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:999px;background:var(--crimson);color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+    .backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.58);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+    .backdrop.open{display:flex}
+    .sheet{width:100%;max-width:780px;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:24px 24px 0 0;border:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+    .sheet-body{flex:1;overflow-y:auto;padding:16px;display:grid;gap:16px}
+    .gallery-stage{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--muted-bg)}
+    .gallery-stage img{width:100%;height:100%;object-fit:contain;display:block}
+    .gallery-stage.cover img{object-fit:cover}
+    .gallery-ctrl{position:absolute;top:10px;left:10px;border:0;border-radius:999px;height:34px;padding:0 12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:500;cursor:pointer}
+    .variant-grid{display:grid;grid-template-columns:1fr;gap:6px}
+    .variant-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:12px;font-weight:500;cursor:pointer}
+    .variant-btn.active{border-color:var(--accent);background:rgba(139,94,52,.1)}
+    .box-card{border-radius:16px;border:1px solid var(--border);background:var(--surface);padding:14px}
+    .sheet-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surface);display:flex;gap:10px;align-items:center}
+    .qty-box{display:flex;align-items:center;border:1px solid var(--border);border-radius:12px;height:44px}
+    .qty-box button{width:36px;height:42px;border:0;background:none;color:var(--ink);font-size:16px;cursor:pointer}
+    .qty-box span{width:26px;text-align:center;font-size:13px;font-weight:600}
+    .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+    .slot{position:relative;height:76px;border-radius:14px;border:1px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;font-size:11px;color:var(--muted)}
+    .slot.filled{border-style:solid;border-color:var(--accent);color:var(--ink);background:var(--bg)}
+    .slot-del{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:11px;cursor:pointer}
+    .toast{position:fixed;left:16px;right:16px;bottom:78px;z-index:45;margin:0 auto;max-width:380px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;display:none;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+    .toast.show{display:flex}
+    @media(min-width:768px){
+      body{padding-bottom:40px}.desk-nav{display:flex}.desk-cart-btn{display:inline-flex}.mob-only,.dock{display:none!important}
+      .hero{grid-template-columns:7fr 5fr}.hero-copy{padding:32px}.hero h1{font-size:42px}
+      .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.backdrop.open{align-items:center}
+      .sheet{border-radius:24px;max-height:88dvh}.sheet-body.two-col{grid-template-columns:1fr 1fr;gap:24px;padding:24px}
+      .variant-grid{grid-template-columns:repeat(2,1fr)}.toast{bottom:24px}
+    }
+    @media(min-width:1024px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div></div>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <button class="brand font-display" onclick="setTab('catalog')">BUG · Счастье тут</button>
+      <nav class="desk-nav">
+        <button id="dnav-catalog" class="active" onclick="setTab('catalog')">Витрина</button>
+        <button id="dnav-giftbox" onclick="setTab('giftbox')">Собрать набор</button>
+        <button id="dnav-favorites" onclick="setTab('favorites')">Избранное</button>
+        <button onclick="openGuide()">Арома-гид</button>
+      </nav>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="icon-btn mob-only" aria-label="Поиск" onclick="toggleSearch()">🔍</button>
+        <button id="desk-cart-btn" class="btn-primary desk-cart-btn" onclick="openCart()">Корзина</button>
+      </div>
+    </div>
+  </header>
+  <div id="search-bar" class="search-bar"><div class="wrap"><input id="search-input" class="input" type="search" placeholder="Найти игрушку, шкатулку или аромат…" oninput="onSearch(this.value)" /></div></div>
+  <main class="wrap" id="app-main"></main>
+  <div id="toast" class="toast"><span id="toast-msg"></span><button style="background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline" onclick="openCart()">Корзина</button></div>
+  <nav class="dock" aria-label="Навигация">
+    <div class="dock-in">
+      <button id="mnav-catalog" class="dock-btn active" onclick="setTab('catalog')"><span>🏪</span><span>Витрина</span></button>
+      <button id="mnav-giftbox" class="dock-btn" onclick="setTab('giftbox')"><span>🎁</span><span>Набор</span></button>
+      <button id="mnav-favorites" class="dock-btn" onclick="setTab('favorites')"><span>♥</span><span>Избранное</span><span id="fav-badge" class="badge" style="display:none">0</span></button>
+      <button class="dock-btn" onclick="openCart()"><span>🛍</span><span>Корзина</span><span id="cart-badge" class="badge" style="display:none">0</span></button>
+    </div>
+  </nav>
+  <div id="product-modal" class="backdrop" onclick="if(event.target===this)closeProduct()"><div class="sheet" id="product-sheet"></div></div>
+  <div id="cart-modal" class="backdrop" onclick="if(event.target===this)closeCart()"><div class="sheet" id="cart-sheet"></div></div>
+  <div id="guide-modal" class="backdrop" onclick="if(event.target===this)closeGuide()"><div class="sheet" id="guide-sheet"></div></div>
+
+  <script id="bug-catalog-data" type="application/json">{"c":{"u":"tatkabug2025","t":"BUG Счастье тут","s":"2.03K","o":"bugaeva_t","a":"g_y-Vl0ABFyUDAM9Zlw-bBB0ht464FkJmi7kZ1qrsh2lxSLqGEaemzyNlgRSnXoakulLEyRdnQ1K893v6eJ_-rUPd7jXSGFvz6LHY31X9-O-BYbrdXLwsYNTuTQFX27RNFMpZ4bfQFoM24v7-JQzzL3EiPo-2690k4-cakyDat-4wL-YAmTWhmMZKMLM8fhjZImc7YwR6CnEs_YzsQXh_U3OpgGdiXlZNn2VgHm0J1Bxo8v2cnlCzmuUBOrpYY1NN7KWCpMPh4-EhBJMxrIPv19iCLyTEeE6p9VfGKemb5yBOxtM2Nu5cK81M-g3Z5wy0xKcERWUuUu1jYRop8G1Tw.jpg"},"p":[{"i":"tatkabug2025/343","t":"Елочные игрушки","d":"🏠 Елочные игрушки 🛖\n\nИзба 800 р.\nПечка 800 р.\n\nВ наличии\nОбезьянка 1500 р.\n\nЛюбые игрушки от 3 шт. можно собрать в красную круглую коробку с открыткой и золотой лентой 🎁","cat":"ornaments","m":["holiday","gift"],"av":"in_stock","al":"В наличии","bp":800,"mp":1500,"v":[{"id":"343-v-1","n":"Изба","p":800},{"id":"343-v-2","n":"Печка","p":800},{"id":"343-v-4","n":"Обезьянка","p":1500}],"ca":null,"g":1,"ph":["DIPEDQqb7ckfie1wprvk7rCuETXMF8CIU2OGFH1OglyYi79njAu5EuOMf2a-1o4oUKyETAHmOxZae0ohCinDoOuiFUXsT61P0oyxVV8hrbzvkgU7czTAmw412DCrtuRVSkE-Tref-oMDwIqX0rlNurOlJLU-YZmDMvX6HCeq1Vb1etEGBbUO-LTAcGa2cz0EcYdnGmpyJoScZXp4k7mIR0GZi0gx8NqwtfGsNZ6BTz7ayQU2D12eEBTGQnn5W_FPFteh5DwZXXuF3eBP_bBiJHx5Z8WTijDn3SiXyOkofWw6MY-RYsAR2V6PXvW3AoDz0DZyb9Gms0K0LkZPblqL9Q.jpg"]},{"i":"tatkabug2025/341","t":"Елочные игрушки «Медальоны символ года»","d":"👼 Елочные игрушки «Медальоны символ года» 👼\n\nЦена: 1000 р шт.\n\n Индивидуальная упаковка крафт + лента, открытка 🎁","cat":"ornaments","m":["holiday","gift"],"av":"on_order","al":"Под заказ","bp":1000,"mp":1000,"v":[],"ca":null,"g":1,"ph":["D_-lmib_Ba15_RnOqLt_vOAT4JnfWPZJWAn6uxPeUH5BnvxPK-K4Yat-QOysK3Kf6b77GUBChcnO8sn13h6EjWwLxjIDELXUcy70oEahCH0-umbk9XJ2ESItMdksVTTnJVUHY4TCcnx4DXU_dEEKQYuSsLf87BjCMPEvO_CbzjR4Kcc1_1hoNA_g2LaXuHupjKV2kw4xoKrEOnHr7aHRWB9U6bMYWQpsBDxv373oLsMcKJqPxPOht4ZfKSU289hoAhutN-lcGToiKyCKyd5B91tV7kgaDHyYYRNeV3NfjGOSRfbm9ELKJ5JzvjSEBTjoM8cbZ2UhsraT5SwekKVcRA.jpg"]},{"i":"tatkabug2025/338","t":"Елочные игрушки «Медальоны с ангелами»","d":"👼 Елочные игрушки «Медальоны с ангелами» 👼\n\nВ наличии\n\nЦена: 800 р шт.\n\nНабор из 3х шт 2000 р +\nкрасная шляпная коробка, открытка, лента 🎁","cat":"ornaments","m":["holiday","gift"],"av":"in_stock","al":"В наличии","bp":800,"mp":800,"v":[],"ca":null,"g":1,"ph":["Ep5GcGbXhXyhxtb9MN1xMaLhF3hxk-gQyZaE5rx7xz5vCirqtW3cWXk8gfsbB9qO1g7rgtBOopZP-By7cU-foAK1QRjg1dKpvjwXlyC8VKfNgDJBxdFtFiyOtTesKPerDrAzArxkNsblDHYyJ32h4wOHiYXtNrAgwEboI1VF6jRAx9Fftp16T0mk18ZcK6qr28PJk06FauBySBMdVel73Hc3kOoM5LR6GVGdI6Gp9wINd1rT4iJID7_mQGUtlG20VaXDGQDluxBjUzs-foF-okKY5vnSh0IOr6hsXgvnVwEnoliglgnrf91st-Y3Md6EmrTd42AHDqFAaMLcXdik5A.jpg"]},{"i":"tatkabug2025/330","t":"Елочные игрушки в наличии","d":"🎄 Елочные игрушки в наличии 🎄\n\nГриб 450 р\nДомики 400 р шт\nСлитки золота 350 р шт\nСеледка под шубой 1200 р\nЧасы 500 р\nМедальон символ года 500 р\n\nИгрушки от 3х идут в красной круглой коробке 🎁","cat":"ornaments","m":["holiday","gift"],"av":"in_stock","al":"В наличии","bp":350,"mp":1200,"v":[{"id":"330-v-1","n":"Гриб","p":450},{"id":"330-v-2","n":"Домики","p":400},{"id":"330-v-3","n":"Слитки золота","p":350},{"id":"330-v-4","n":"Селедка под шубой","p":1200},{"id":"330-v-5","n":"Часы","p":500},{"id":"330-v-6","n":"Медальон символ года","p":500}],"ca":null,"g":1,"ph":["KxK3oS1cxn5Chj9EXeOJg8t9U61KbsDQkaZBRI6Y0fKQ0ZwPrWIUljbSTTBZ8IlKhYj7Pvos1ngUbq5Z5BzeUDv4nFrZZMyX6K4Hc-0HUYMjwHoU5sX6EAMWHd4MeqAA8I33L8V22ECVicxugWerjqLQcGo-4zPCxKgtjdNiPk2Kdjq5c6F5NFPO30Vz_Txdz1XIzVuh9GifAxzymNufEKAds24LPkQuaYMwofGDcqCJJGlnZpLkpYz1VUKCcmjKbLPQWk2pHT2UwBielv0u5UTaFCEHukSu3sgJ9RPCTFtshNP0gzcIracmwbqZs2jpfLyxe28r9UCxJ63swoSYsg.jpg"]},{"i":"tatkabug2025/326","t":"Шкатулка «Снеговик»","d":"⛄️ Шкатулка «Снеговик»☃️\n\nМаленькое зимнее чудо, в котором живёт новогоднее настроение! ❄️","cat":"caskets","m":["holiday"],"av":"on_order","al":"Под заказ","bp":null,"mp":null,"v":[],"ca":null,"g":0,"ph":["dKafoYdEvPEoIYyqLuTveku-VS5MkbHR4gYJBzyz7Lo62I-2QN3omlJ2vkuTa8mMVD20zienYiH_wqJUcpExsRw0nVnpo0grhZPHVNzc6uGSLWK0P-SaSqxlqKEQ1zjF84Q2yUqekiWXK_bRiYhwsH67Fpi7bBpTWTLAO6NxInMus7C8i-bJWaahCZDKRvPah8z5CuFWPfVpKGMAgKfzZbGf5jbEuDtyDJMdROVcGSomBjQHMjLUVoOZUzeLLf6CVPO0ZV4PrrVCZ-2_7nbgPSB1U8_yriFlfPZ13jE9ppVeIkgf5Bv94uULeDjLwTQ_NxhuaidIP7Hyjv2gCc-OFQ.jpg"]},{"i":"tatkabug2025/322","t":"Елочные игрушки «Медальоны»","d":"Елочные игрушки «Медальоны»\n\n✨ Роскошь в каждой детали…\n\nС изящными вензелями, словно фамильные драгоценности, и роскошные бархатные ленты, придающие им особое благородство. 👸\n\nУкрашения, в которых оживает эстетика старинных дворцов, а новогодняя ёлка превращается в настоящее произведение искусства. 🎄✨\n\nВ наличии 4 шт.\n\nНаборы от 3 шт в шляпной красной коробке+тишью+лента+открытка 🎁\n\nЦена 1200 ₽ шт.\n\nДоставка в стоимость не входит.","cat":"ornaments","m":["holiday","gift","collector"],"av":"in_stock","al":"В наличии · 4 шт","bp":1200,"mp":1200,"v":[],"ca":null,"g":1,"ph":["qdI2wLsXIfFpcgJvfbzuQwITH4w4gUZohEZ3HiiPgu7dawx5lIeu0NRCQ6sAhW6CDKkQ4Lu87_sj7DMlWt2DeQ0h1abGAZ4QGuupHxxqnCUv9-a5Mt1ca1tUtEaJvx6e7SOHtLGVXnkbjXY0SrtLsUG3tPrUJ0JKsj43m-svCbfJNIzXCa57kLlMkBtHtVhUg33990flaTgC34b6OaJvLhtBBSsA3yPDRsp49pmspqEZrwT1iJblTzXy62Tfbbm-_uj2z22nBWgEGIGG1I0yL6_5T3ipGIRLlrKQbXKtGfH1TeYsvHkzHrbmGJ-nhwbkHbkFNh2oygfwp8a2CN-3Pg.jpg"]},{"i":"tatkabug2025/315","t":"Шкатулка «Ель»","d":"Шкатулка «Ель» 🌲\n\nЛаконичный окрас для минималистичных и сдержанных интерьеров 🖼️\n\nМожно залить 🕯️\nУпаковка шляпная коробка+лента,открытка,тишью в 🎁","cat":"caskets","m":["holiday","cozy","gift"],"av":"on_order","al":"Под заказ","bp":null,"mp":null,"v":[],"ca":300,"g":0,"ph":["MPirZz5hjYmpHMuY1tgYpduAPDRg2WiWYapzoLC30fYx0Z2lOtJ7Zyv_3zvq_1fm8_JbSoHzAaPy6smRaFuhQdzZ_LNLVrkHRjgqNlu4NHyiKkGEtzpwG71AEtFsFoLl_DLQ3uB6cnoEctgeUyViYnzLunrhaKUAlCKqPCz4zlp7HgdPVP6jzFbIvp6YcO_uM-zJCAEtuVvSVYnQo85f42buShYXSE2lXN6D2ZWqtloxHGhWT7ayBFG1CksMTwfgitH-ZGaIvsXZE9_rjt_SiuHw9lIAJslPay6kdjn0QjkQbJbuBKYLir_Hjw4UKSuQcWHTbdFXDMXbOa-hu5F-Kg.jpg"]},{"i":"tatkabug2025/312","t":"Елочные игрушки конфеты","d":"☝️ Открываем предзаказ на елочные игрушки конфеты 🍭\n\nДоступны два вида конфет (5 разных картинок в каждом)\n\nЦена 1 шт 800р.\n\nУпаковка красная шляпная коробка+тишью+лента+открытка🎁","cat":"ornaments","m":["holiday","gift"],"av":"preorder","al":"Предзаказ","bp":800,"mp":800,"v":[],"ca":null,"g":1,"ph":["R-h2AtezKhlFytDh41_6rjC5avUXJ2zDtRZwWFLR0JsWAriDoNCwwvEYfJaJqhdgnFzQLKKZs10Cs7RIyAQFu8iepQXRxJnUwdmluuc5CoR2fRe7Nwwhg6OhA2BHxTOmknls4hvRPJRcl6QAIvfWPbxx9-HAw6YEndp3815TtgL1Oq6oVQFg9IhP-p8XwyD_qs21KsDWsjmA3ozUPOjOA4y_WrCIMd7ImxQjc_HNJG5ae3A8P3JRU3xGn3njqMce9YWCsVp9LrKyqhXEf_-bCAgl32ljX-mojN2ZEat_LY6-rddeD8M4bESEV7dTdR36D-kQk0ITzPorvShasOpGWQ"]},{"i":"tatkabug2025/307","t":"Елочка «Путешествие по России»","d":"🎄 Елочка «Путешествие по России»\n\nПодарок для тех, у кого все есть 👌\n\nПокрытие с эффектом керамики🥹 Ограниченное количество ☝️\n\nЦена 15000 ₽\n\n🕯️ аромат на выбор, упаковка шляпная коробка 🎁","cat":"ornaments","m":["holiday","cozy","gift","collector"],"av":"on_order","al":"Под заказ","bp":15000,"mp":15000,"v":[],"ca":null,"g":1,"ph":["gfrAZTJnX3okCq8p9R8LM07bk3PFlkFW4d-x2w93hgjXrIiCTliW0YB_BMORKci1X8FOW-2vTAZ8-s5RAskPKS97gNaTvRas-KBZ9-6_gZPmLqePYUIQMr4R9LxZnWkNx-xbnk44QszlZgDqzgKzJib94YqUlqtPkytxOx4g00vpH1INcNu9HubK2kIOmZdlpSybv-P1E7-gwOqUVoQfrNOFOarc9aX3pFNn32fVEGkxtZPdnle2DtJDRnyGlSs2QV3_HsGAPHTZwF903vxwPYn7uNnPPFQD4g9o-vs3HTJwr2sr6MkSflW2PtXqyzB5DWoteNeuuWBSqfExOCkPSQ.jpg"]}]}</script>
+  <script>
+    const CDN="https://cdn4.telesco.pe/file/";
+    const SCENTS=[{id:"pine",name:"Хвойный лес и мандарин",notes:"Сибирская пихта · Цедра мандарина · Кедр"},{id:"vanilla",name:"Ваниль и Бурбон",notes:"Мадагаскарская ваниль · Карамель · Дуб"},{id:"berry",name:"Спелая малина",notes:"Садовая малина · Лист смородины · Сливки"},{id:"mulled",name:"Пряный глинтвейн",notes:"Корица · Гвоздика · Апельсин"},{id:"sandal",name:"Сандал и амбра",notes:"Восточный сандал · Тёплая амбра · Мускус"},{id:"cotton",name:"Чистый хлопок",notes:"Белый лён · Озон · Ирис"}];
+    const RIBBONS=["Золотой сатин","Бордовый бархат","Сливочный шёлк"];
+    const CAT={ornaments:"Ёлочный декор",caskets:"Гипсовая шкатулка",candles:"Ароматическая свеча"};
+    const tg=window.Telegram&&window.Telegram.WebApp;
+    const raw=JSON.parse(document.getElementById("bug-catalog-data").textContent);
+    const state={
+      channel:{username:raw.c.u,title:raw.c.t,subscribers:raw.c.s,ownerHandle:raw.c.o,avatar:CDN+raw.c.a,url:"https://t.me/"+raw.c.u},
+      products:raw.p.map(x=>({id:x.i,title:x.t,description:x.d,category:x.cat,moods:x.m,availability:x.av,availabilityLabel:x.al,basePrice:x.bp,maxPrice:x.mp,variants:x.v,candleAddonPrice:x.ca,isGiftBoxEligible:!!x.g,photos:x.ph.map(f=>CDN+f),postUrl:"https://t.me/"+x.i})),
+      tab:"catalog",category:"all",mood:"all",query:"",
+      favs:JSON.parse(localStorage.getItem("bug_favs")||"[]"),
+      cart:JSON.parse(localStorage.getItem("bug_cart")||"[]"),
+      boxPicks:[],ribbon:"Золотой сатин",postcard:"",modal:null,fullFrame:true,varId:null,withCandle:false,scentId:"pine",qty:1,cartErr:""
+    };
+    const rub=n=>Number(n).toLocaleString("ru-RU")+" ₽";
+    const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    function haptic(t){try{if(t==="select")tg?.HapticFeedback?.selectionChanged();else if(t==="ok")tg?.HapticFeedback?.notificationOccurred("success");else tg?.HapticFeedback?.impactOccurred("light");}catch(e){}}
+    function syncTheme(){
+      const dark=(tg&&tg.colorScheme)?tg.colorScheme==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark",dark);
+      const hex=dark?"#0E0D0C":"#FAF7F2";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content",hex);
+      try{tg?.setHeaderColor?.(hex);tg?.setBackgroundColor?.(hex);}catch(e){}
+    }
+    try{tg?.ready();tg?.expand();}catch(e){}
+    syncTheme();
+    try{tg?.onEvent?.("themeChanged",syncTheme);}catch(e){}
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",syncTheme);
+
+    function saveLocal(){try{localStorage.setItem("bug_favs",JSON.stringify(state.favs));localStorage.setItem("bug_cart",JSON.stringify(state.cart));}catch(e){}badges();}
+    function badges(){
+      const c=state.cart.reduce((s,i)=>s+i.qty,0),tot=state.cart.reduce((s,i)=>s+(i.price+(i.withCandle?i.candlePrice:0))*i.qty,0);
+      const cb=document.getElementById("cart-badge");cb.style.display=c>0?"inline-flex":"none";cb.textContent=c;
+      const fb=document.getElementById("fav-badge");fb.style.display=state.favs.length?"inline-flex":"none";fb.textContent=state.favs.length;
+      document.getElementById("desk-cart-btn").textContent=c>0?"Корзина · "+rub(tot):"Корзина";
+    }
+    function toast(msg){const t=document.getElementById("toast");document.getElementById("toast-msg").textContent=msg;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),2600);}
+    window.setTab=tab=>{haptic("select");state.tab=tab;["catalog","giftbox","favorites"].forEach(k=>{document.getElementById("dnav-"+k)?.classList.toggle("active",k===tab);document.getElementById("mnav-"+k)?.classList.toggle("active",k===tab);});render();window.scrollTo({top:0,behavior:"smooth"});};
+    window.toggleSearch=()=>{const b=document.getElementById("search-bar");b.classList.toggle("open");if(b.classList.contains("open"))document.getElementById("search-input").focus();};
+    window.onSearch=v=>{state.query=v;render();};
+    window.toggleFav=(id,e)=>{if(e)e.stopPropagation();haptic();const i=state.favs.indexOf(id);if(i>=0)state.favs.splice(i,1);else state.favs.push(id);saveLocal();render();};
+    function list(){
+      const q=state.query.trim().toLowerCase();
+      return state.products.filter(p=>{
+        if(state.tab==="favorites"&&!state.favs.includes(p.id))return false;
+        if(state.tab==="catalog"){
+          if(state.category==="in_stock"&&p.availability!=="in_stock")return false;
+          if(state.category!=="all"&&state.category!=="in_stock"&&p.category!==state.category)return false;
+          if(state.mood!=="all"&&!p.moods.includes(state.mood))return false;
+        }
+        if(q&&!(p.title+" "+p.description+" "+p.variants.map(v=>v.n).join(" ")).toLowerCase().includes(q))return false;
+        return true;
+      });
+    }
+    window.quickAdd=id=>{const p=state.products.find(x=>x.id===id);if(!p||p.availability==="closed")return;if(p.variants.length>1||p.candleAddonPrice||!p.basePrice){openProduct(id);return;}haptic("ok");addCart({key:p.id,id:p.id,title:p.title,photo:p.photos[0]||"",variant:"",price:p.basePrice,qty:1,withCandle:false,candlePrice:0,scent:"",giftEligible:p.isGiftBoxEligible});};
+    function addCart(it){const ex=state.cart.find(x=>x.key===it.key);if(ex)ex.qty+=it.qty;else state.cart.push(it);saveLocal();toast("«"+it.title+"» в корзине");}
+    function render(){
+      const ch=state.channel,user=tg?.initDataUnsafe?.user,main=document.getElementById("app-main");badges();
+      if(state.tab==="giftbox"){
+        const opts=[];state.products.forEach(p=>{if(!p.isGiftBoxEligible||p.availability==="closed")return;if(p.variants.length)p.variants.forEach(v=>opts.push({p,label:v.n,price:v.p}));else if(p.basePrice)opts.push({p,label:p.title,price:p.basePrice});});
+        const show=(state.products.find(p=>p.isGiftBoxEligible&&p.photos.length)||{photos:[""]}).photos[0];
+        const sum=state.boxPicks.reduce((s,x)=>s+x.price,0);
+        main.innerHTML=`<section style="margin-top:16px"><div class="hero"><div class="hero-media" style="padding:0"><img src="${esc(show)}" referrerpolicy="no-referrer" style="width:100%;height:100%;max-height:380px;object-fit:cover;display:block" alt="Набор BUG"/></div><div class="hero-copy"><div><div class="meta accent">Фирменная упаковка · От 3 игрушек</div><h2 class="font-display" style="margin:6px 0 0;font-size:28px">Соберите подарочную красную коробку</h2><p>Выберите 3 и более игрушки — красная круглая шляпная коробка, лента и открытка в подарок.</p></div><div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600"><span>${state.boxPicks.length>=3?"Готово: коробка в подарок!":"Выбрано "+state.boxPicks.length+" из 3"}</span><span class="tabular">${rub(sum)}</span></div><div class="slots">${[0,1,2].map(i=>{const k=state.boxPicks[i];return k?`<div class="slot filled"><button class="slot-del" onclick="remPick(${i})">✕</button><strong style="font-size:11px;line-height:1.15">${esc(k.label)}</strong><span class="tabular" style="font-size:10px;color:var(--muted)">${rub(k.price)}</span></div>`:`<div class="slot">Игрушка ${i+1}</div>`;}).join("")}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><select class="input" onchange="state.ribbon=this.value">${RIBBONS.map(r=>`<option ${state.ribbon===r?"selected":""}>${r}</option>`).join("")}</select><input class="input" placeholder="Текст открытки" value="${esc(state.postcard)}" oninput="state.postcard=this.value"/></div><button class="btn-primary" style="width:100%;margin-top:12px;background:var(--crimson);color:#fff" ${state.boxPicks.length?"":"disabled"} onclick="confirmBox()">Добавить набор (${state.boxPicks.length} шт · ${rub(sum)})</button></div></div></div><h3 class="font-display" style="margin:22px 0 12px;font-size:22px">Игрушки для набора</h3><div class="grid">${opts.map(o=>`<div class="card" style="cursor:pointer" onclick="addPick('${esc(o.p.id)}','${esc(o.label)}',${o.price})"><div class="card-img-wrap"><img src="${esc(o.p.photos[0]||"")}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(o.label)}"/></div><div class="card-body"><div style="font-size:12px;font-weight:600">${esc(o.label)}</div><div class="card-foot"><span class="price tabular">${rub(o.price)}</span><span class="add-btn">+</span></div></div></div>`).join("")}</div></section>`;
+        return;
+      }
+      const items=list(),heroItems=state.products.filter(p=>p.photos.length&&p.availability!=="closed").slice(0,3),stock=state.products.filter(p=>p.availability==="in_stock").length;
+      main.innerHTML=(state.tab==="catalog"&&!state.query?`<section class="hero"><div class="hero-copy"><div><div class="channel-row"><img class="avatar" src="${esc(ch.avatar)}" referrerpolicy="no-referrer" alt="BUG"/><div><div style="font-size:12px;font-weight:600">${user?"Рады вам, "+esc(user.first_name):esc(ch.title)}</div><div class="meta">@${esc(ch.username)} · ${esc(ch.subscribers)} подписчиков · ${stock} в наличии</div></div></div><h1 class="font-display">Благоухающие свечи и гипсовый декор ручной работы</h1><p>Авторская роспись, архитектурный гипс с эффектом фарфора и натуральные ароматы из канала @${esc(ch.username)}.</p></div><div class="hero-actions"><button class="btn-primary" onclick="setTab('giftbox')">🎁 Собрать набор в коробке</button><button class="btn-ghost" onclick="openGuide()">Ароматы и уход</button></div></div><div class="hero-media"><div class="lookbook">${heroItems.map(it=>`<button class="lookbook-item" onclick="openProduct('${esc(it.id)}')"><img src="${esc(it.photos[0])}" referrerpolicy="no-referrer" alt="${esc(it.title)}"/><span>${esc(it.title)}</span></button>`).join("")}</div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:0 4px"><span>Бронь 24 часа · Ручная роспись</span><a href="${esc(ch.url)}" style="color:var(--accent);text-decoration:underline">Канал</a></div></div></section>`:"")+(state.tab==="catalog"?`<div class="filters"><div class="tabs">${[["all","Все изделия"],["in_stock","В наличии"],["ornaments","На ёлку"],["caskets","Шкатулки"],["candles","Свечи"]].map(x=>`<button class="tab-btn ${state.category===x[0]?"active":""}" onclick="state.category='${x[0]}';haptic('select');render()">${x[1]}</button>`).join("")}</div><div class="moods"><span style="font-size:11px;color:var(--muted);white-space:nowrap">Подбор:</span>${[["all","Любое настроение"],["holiday","Новогодняя сказка"],["gift","Идея подарка"],["cozy","Уют и аромат"],["collector","Редкие формы"]].map(x=>`<button class="mood-btn ${state.mood===x[0]?"active":""}" onclick="state.mood='${x[0]}';haptic('select');render()">${x[1]}</button>`).join("")}</div></div>`:`<h2 class="font-display" style="margin-top:18px;font-size:26px">Избранные изделия</h2>`)+(items.length?`<div class="grid">${items.map(p=>{const fav=state.favs.includes(p.id),cl=p.availability==="closed",cls=p.availability==="in_stock"?"ok":cl?"closed":"accent",pr=p.basePrice?(p.maxPrice>p.basePrice?"от "+rub(p.basePrice):rub(p.basePrice)):"По запросу";return`<article class="card"><div class="card-img-wrap" onclick="openProduct('${esc(p.id)}')"><img src="${esc(p.photos[0]||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(p.title)}"/><button class="fav-btn ${fav?"on":""}" aria-label="Избранное" onclick="toggleFav('${esc(p.id)}',event)">${fav?"♥":"♡"}</button></div><div class="card-body"><div onclick="openProduct('${esc(p.id)}')" style="cursor:pointer"><div class="meta">${CAT[p.category]} · <span class="${cls}">${esc(p.availabilityLabel)}</span></div><h3 class="card-title font-display">${esc(p.title)}</h3>${p.candleAddonPrice?`<div style="margin-top:4px;font-size:11px;color:var(--accent)">🕯 Можно залить свечу (+${rub(p.candleAddonPrice)})</div>`:""}</div><div class="card-foot"><div><div class="price tabular">${pr}</div>${p.variants.length>1?`<div style="font-size:11px;color:var(--muted)">${p.variants.length} вар. в посте</div>`:""}</div><button class="add-btn" ${cl?"disabled":""} onclick="quickAdd('${esc(p.id)}')">${cl?"Закрыт":"+"}</button></div></div></article>`;}).join("")}</div>`:`<div class="box-card" style="margin-top:18px;text-align:center;padding:36px 20px"><h3 class="font-display" style="margin:0;font-size:22px">Ничего не найдено</h3><button class="btn-primary" style="margin-top:12px" onclick="state.tab='catalog';state.category='all';state.mood='all';state.query='';render()">Показать все изделия</button></div>`);
+    }
+    window.addPick=(id,label,price)=>{haptic();state.boxPicks.push({id,label,price});render();};
+    window.remPick=i=>{haptic("select");state.boxPicks.splice(i,1);render();};
+    window.confirmBox=()=>{if(!state.boxPicks.length)return;haptic("ok");state.boxPicks.forEach(pk=>{const p=state.products.find(x=>x.id===pk.id);if(p)addCart({key:p.id+"-"+pk.label,id:p.id,title:p.title,photo:p.photos[0]||"",variant:pk.label!==p.title?pk.label:"",price:pk.price,qty:1,withCandle:false,candlePrice:0,scent:"",giftEligible:true});});state.boxPicks=[];render();openCart();};
+    window.openProduct=id=>{const p=state.products.find(x=>x.id===id);if(!p)return;haptic();state.modal=p;state.fullFrame=true;state.varId=p.variants[0]?.id||null;state.withCandle=p.category==="candles";state.qty=1;drawProduct();document.getElementById("product-modal").classList.add("open");};
+    window.closeProduct=()=>document.getElementById("product-modal").classList.remove("open");
+    function drawProduct(){
+      const p=state.modal;if(!p)return;const v=p.variants.find(x=>x.id===state.varId),base=v?v.p:(p.basePrice||0),ex=(state.withCandle&&p.candleAddonPrice)?p.candleAddonPrice:0,sum=(base+ex)*state.qty,cl=p.availability==="closed";
+      document.getElementById("product-sheet").innerHTML=`<div class="sheet-head"><div class="meta">${CAT[p.category]} · ${esc(p.availabilityLabel)}</div><button class="icon-btn" onclick="closeProduct()">✕</button></div><div class="sheet-body two-col"><div><div class="gallery-stage ${state.fullFrame?"":"cover"}"><img src="${esc(p.photos[0]||"")}" referrerpolicy="no-referrer" alt="${esc(p.title)}"/><button class="gallery-ctrl" onclick="state.fullFrame=!state.fullFrame;drawProduct()">${state.fullFrame?"Полный кадр":"Во весь блок"}</button></div></div><div style="display:flex;flex-direction:column;gap:14px"><div><h2 class="font-display" style="margin:0;font-size:26px;line-height:1.15">${esc(p.title)}</h2><div class="tabular" style="margin-top:6px;font-size:20px;font-weight:700">${(base+ex)?rub(base+ex):"По запросу"}</div></div>${p.variants.length?`<div><div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px">Выберите вариант</div><div class="variant-grid">${p.variants.map(vr=>`<button class="variant-btn ${vr.id===state.varId?"active":""}" onclick="state.varId='${esc(vr.id)}';haptic('select');drawProduct()"><span>${esc(vr.n)}</span><strong class="tabular">${rub(vr.p)}</strong></button>`).join("")}</div></div>`:""}${p.candleAddonPrice?`<div class="box-card"><label style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;cursor:pointer"><span>🕯 Залить свечу (+${rub(p.candleAddonPrice)})</span><input type="checkbox" ${state.withCandle?"checked":""} onchange="state.withCandle=this.checked;drawProduct()"/></label>${state.withCandle?`<select class="input" style="margin-top:10px" onchange="state.scentId=this.value">${SCENTS.map(sc=>`<option value="${sc.id}" ${sc.id===state.scentId?"selected":""}>${sc.name} — ${sc.notes}</option>`).join("")}</select>`:""}</div>`:""}<div style="font-size:13px;line-height:1.55;white-space:pre-line">${esc(p.description)}</div><a href="${esc(p.postUrl)}" style="font-size:12px;color:var(--accent)">Открыть пост в Telegram ↗</a></div></div><div class="sheet-foot"><div class="qty-box"><button onclick="state.qty=Math.max(1,state.qty-1);drawProduct()">−</button><span class="tabular">${state.qty}</span><button onclick="state.qty=Math.min(20,state.qty+1);drawProduct()">+</button></div><button class="btn-primary" style="flex:1" ${cl?"disabled":""} onclick="confirmProd()">${cl?"Приём заказов закрыт":("В корзину"+(sum?" · "+rub(sum):""))}</button></div>`;
+    }
+    window.confirmProd=()=>{const p=state.modal;if(!p||p.availability==="closed")return;haptic("ok");const v=p.variants.find(x=>x.id===state.varId),sc=SCENTS.find(s=>s.id===state.scentId),base=v?v.p:(p.basePrice||0),ex=(state.withCandle&&p.candleAddonPrice)?p.candleAddonPrice:0;addCart({key:p.id+(v?"-"+v.id:"")+(state.withCandle?"-"+state.scentId:""),id:p.id,title:p.title,photo:p.photos[0]||"",variant:v?v.n:"",price:base,qty:state.qty,withCandle:state.withCandle,candlePrice:ex,scent:state.withCandle&&sc?sc.name:"",giftEligible:p.isGiftBoxEligible});closeProduct();};
+    window.openCart=()=>{state.cartErr="";drawCart();document.getElementById("cart-modal").classList.add("open");};
+    window.closeCart=()=>document.getElementById("cart-modal").classList.remove("open");
+    function drawCart(){
+      const tot=state.cart.reduce((s,i)=>s+(i.price+(i.withCandle?i.candlePrice:0))*i.qty,0),orn=state.cart.filter(i=>i.giftEligible).reduce((s,i)=>s+i.qty,0),boxOk=orn>=3,u=tg?.initDataUnsafe?.user,def=u?[u.first_name,u.last_name].filter(Boolean).join(" "):"";
+      document.getElementById("cart-sheet").innerHTML=`<div class="sheet-head"><div><strong class="font-display" style="font-size:22px">Ваш заказ</strong><div class="meta">Бронь 24 часа · @${esc(state.channel.ownerHandle)}</div></div><button class="icon-btn" onclick="closeCart()">✕</button></div><div class="sheet-body">${!state.cart.length?`<div style="text-align:center;padding:36px 12px"><div style="font-size:28px">🎁</div><h3 class="font-display" style="margin:8px 0 4px;font-size:22px">Корзина пуста</h3></div>`:`<div class="box-card" style="background:rgba(158,42,43,.07);border-color:rgba(158,42,43,.2)"><div style="font-size:12px;font-weight:600;color:var(--crimson)">${boxOk?"🎁 Красная шляпная коробка + открытка в подарок!":"Добавьте ещё "+(3-orn)+" игруш. для бесплатной красной коробки"}</div></div>${state.cart.map((it,i)=>`<div class="box-card" style="display:flex;gap:12px;align-items:center"><img src="${esc(it.photo)}" referrerpolicy="no-referrer" style="width:56px;height:70px;border-radius:10px;object-fit:cover" alt=""/><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600">${esc(it.title)}</div>${it.variant?`<div style="font-size:11px;color:var(--muted)">${esc(it.variant)}</div>`:""}${it.withCandle?`<div style="font-size:11px;color:var(--accent)">+ Свеча (${esc(it.scent)})</div>`:""}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><strong class="tabular" style="font-size:13px">${rub((it.price+(it.withCandle?it.candlePrice:0))*it.qty)}</strong><div class="qty-box" style="height:32px"><button style="height:30px;width:28px" onclick="updCart(${i},-1)">−</button><span>${it.qty}</span><button style="height:30px;width:28px" onclick="updCart(${i},1)">+</button></div></div></div></div>`).join("")}<div class="box-card" style="display:grid;gap:8px"><div style="font-size:12px;font-weight:600">Данные для бронирования</div><input id="ord-name" class="input" placeholder="Ваше имя *" value="${esc(def)}"/><input id="ord-city" class="input" placeholder="Доставка (СДЭК / Почта / Самовывоз) и город"/><input id="ord-note" class="input" placeholder="Комментарий или подпись на открытку" value="${esc(state.postcard)}"/>${state.cartErr?`<div style="font-size:12px;color:var(--crimson)">${esc(state.cartErr)}</div>`:""}</div>`}</div>${state.cart.length?`<div class="sheet-foot" style="justify-content:space-between"><div><div class="meta">Итого к брони</div><div class="font-display tabular" style="font-size:24px;font-weight:700">${rub(tot)}</div></div><button class="btn-primary" onclick="sendOrd(${tot},${boxOk})">Оформить в Telegram</button></div>`:""}`;
+    }
+    window.updCart=(i,d)=>{haptic("select");state.cart[i].qty+=d;if(state.cart[i].qty<=0)state.cart.splice(i,1);saveLocal();drawCart();};
+    window.sendOrd=(tot,boxOk)=>{
+      const name=(document.getElementById("ord-name")?.value||"").trim();
+      if(!name){state.cartErr="Пожалуйста, укажите ваше имя";drawCart();return;}
+      const city=(document.getElementById("ord-city")?.value||"").trim(),note=(document.getElementById("ord-note")?.value||"").trim();
+      const lines=["Здравствуйте, Татьяна! Новый заказ из Mini App «BUG | Счастье тут»:",""];
+      state.cart.forEach(i=>lines.push("• "+i.title+(i.variant?" ("+i.variant+")":"")+(i.withCandle?" + свеча ["+i.scent+"]":"")+" × "+i.qty+" = "+rub((i.price+(i.withCandle?i.candlePrice:0))*i.qty)));
+      if(boxOk)lines.push("","🎁 Красная шляпная коробка + открытка (лента: "+state.ribbon+")");
+      lines.push("","👤 Имя: "+name);if(city)lines.push("📦 Доставка: "+city);if(note)lines.push("💬 Комментарий: "+note);
+      lines.push("💰 Итого: "+rub(tot),"⏳ Бронь 24 часа");
+      const msg=lines.join("\n"),url="https://t.me/"+state.channel.ownerHandle+"?text="+encodeURIComponent(msg);
+      try{navigator.clipboard?.writeText(msg);}catch(e){}
+      try{tg?.sendData?.(JSON.stringify({total:tot,items:state.cart.length}));}catch(e){}
+      haptic("ok");state.cart=[];saveLocal();closeCart();
+      if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.location.href=url;
+    };
+    window.openGuide=()=>{document.getElementById("guide-sheet").innerHTML=`<div class="sheet-head"><strong class="font-display" style="font-size:22px">Ароматы и уход</strong><button class="icon-btn" onclick="closeGuide()">✕</button></div><div class="sheet-body"><div style="display:grid;gap:8px">${SCENTS.map(s=>`<div class="box-card"><strong style="font-size:13px">${s.name}</strong><div style="font-size:12px;color:var(--accent);margin-top:2px">${s.notes}</div></div>`).join("")}</div><div class="box-card" style="font-size:12px;line-height:1.6;color:var(--muted)"><strong style="color:var(--ink)">Правила заказа и ухода:</strong><br/>1. Бронь на изделия из наличия — 24 часа после согласования с @${esc(state.channel.ownerHandle)}.<br/>2. При первом зажжении дайте воску расплавиться до краёв шкатулки.<br/>3. Подрезайте фитиль до 4–5 мм перед каждым зажжением.</div></div>`;document.getElementById("guide-modal").classList.add("open");};
+    window.closeGuide=()=>document.getElementById("guide-modal").classList.remove("open");
+    render();
+  </script>
+</body>
+</html>
